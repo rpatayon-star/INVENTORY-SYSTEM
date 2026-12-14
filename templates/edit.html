@@ -1,0 +1,24 @@
+!<!DOCTYPE html>
+<html>
+<head>
+    <title>EDIT SALE</title>
+</head>
+<body>
+    <h2>EDIT SALE</h2>
+    <form method="POST" action="{{ url_for('update_sale', sales_id=sale[0]) }}">
+        COSTUMER: <br>
+        <input type="text" name="costumer" value="{{ sale[1] }}" required> <br>
+        PAYMENT: <br>
+        <input type="float" name="payment" value="{{ sale[2] }}" required> <br>
+        PAYMENT METHOD: <br>
+        <select name="payment_method" required>
+            <option value="CASH"{% if sale[3]=='CASH'%}selected{% endif %}>CASH</option>
+            <option value="GCASH"{% if sale[3]=='GCASH'%}selected{% endif %}>GCASH</option>
+            <option value="CARD"{% if sale[3]=='CARD'%}selected{% endif %}>CARD</option>
+        </select> <br>
+        DSICOUNT: <br>
+        <input type="float" name="discount" value="{{ sale[4] }}" required> <br>
+        <button type="submit">UPDATE SALE</button>
+    </form>
+</body>
+</html>

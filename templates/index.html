@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>STORE INFO SYSTEM</title>
+</head>
+<body>
+    <h2>STORE LIST</h2>
+    <a href="{{url_for('addrecord')}}">ADD RECORD</a>
+    <table border="1">
+        <tr>
+            <th>SALES ID</th><th>COSTUMER</th><th>PAYMENT</th><th>PAYMENT METHOD</th><th>DISCOUNT</th><th>ACTION</th>
+        </tr>
+        {% for sale in sale%}
+        <tr>
+            <td>{{ sale[0] }}</td>
+            <td>{{ sale[1] }}</td>
+            <td>{{ sale[2] }}</td>
+            <td>{{ sale[3] }}</td>
+            <td>{{ sale[4] }}</td>
+            <td>
+                <a href="{{url_for('edit', sales_id=sale[0])}}">EDIT</a>
+                <a href="{{url_for('delete_sale', sales_id=sale[0])}}" onclick="return confirm('DELETE THIS SALE?')">DELETE</a>
+            </td>
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+</html>
